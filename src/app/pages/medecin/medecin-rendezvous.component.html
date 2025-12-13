@@ -1,0 +1,94 @@
+<div class="rendezvous-container">
+  <div class="header">
+    <button routerLink="/medecin/espace" class="back-btn">← Retour à l'accueil</button>
+    <h1>Mes Rendez-vous</h1>
+    <div class="header-info">
+      <span class="upcoming-count">{{ filteredRendezVous.length }} RDV</span>
+    </div>
+  </div>
+
+  <!-- Barre de recherche -->
+  <div class="search-bar">
+    <div class="search-input">
+      <input 
+        type="text" 
+        [(ngModel)]="searchTerm" 
+        (input)="applySearch()"
+        placeholder="Rechercher par patient ou date..."
+      >
+      <span class="search-icon">🔍</span>
+    </div>
+  </div>
+
+  <!-- Liste des rendez-vous -->
+  <div class="rendezvous-list">
+    @if (filteredRendezVous.length === 0) {
+      <div class="empty-state">
+        <h3>Aucun rendez-vous trouvé</h3>
+        <p>Vous n'avez pas de rendez-vous programmé pour le moment</p>
+      </div>
+    }
+
+    @for (rdv of filteredRendezVous; track rdv.id) {
+      <div class="rendezvous-card">
+        <div class="rdv-time">
+          <div class="time-badge">
+            <span class="time">{{ rdv.heure }}</span>
+            <span class="date">{{ formatDate(rdv.date) }}</span>
+          </div>
+        </div>
+        
+        <div class="rdv-details">
+          <div class="rdv-header">
+            <h4 class="patient-name">👤 {{ rdv.patientName }}</h4>
+            <span class="status-badge" [class]="getStatusClass(rdv.status)">
+              @switch (rdv.status) {
+                @case ('pending') { En attente }
+                @case ('confirmed') { Confirmé }
+                @case ('completed') { Terminé }
+                @case ('cancelled') { Annulé }
+                @default { En attente }
+              }
+            </span>
+          </div>
+          
+          <div class="rdv-info">
+            <div class="info-item">
+              <span class="info-icon">📅</span>
+              <span class="info-text">{{ formatFullDate(rdv.date + 'T' + rdv.heure) }}</span>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">📧</span>
+              <span class="info-text">{{ rdv.patientEmail || 'N/A' }}</span>
+            </div>
+            @if (rdv.notes) {
+              <div class="info-item">
+                <span class="info-icon">📝</span>
+                <span class="info-text">{{ rdv.notes }}</span>
+              </div>
+            }
+          </div>
+          
+          <div class="rdv-actions">
+            @if (rdv.status === 'pending') {
+              <button (click)="confirmerRendezVous(rdv.id)" class="confirm-btn">
+                Confirmer
+              </button>
+              <button (click)="annulerRendezVous(rdv.id)" class="cancel-btn">
+                Annuler
+              </button>
+            }
+            @if (rdv.status === 'confirmed') {
+              <button (click)="completerRendezVous(rdv.id)" class="complete-btn">
+                Marquer terminé
+              </button>
+              <button (click)="annulerRendezVous(rdv.id)" class="cancel-btn">
+                Annuler
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<app-navbar></app-navbar>
+
+<div class="dashboard-container">
+  <h2 class="title">Tableau de bord</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Patients</h3>
+      <p class="value">{{ totalPatients }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Médecins</h3>
+      <p class="value">{{ totalDoctors }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>RDV du jour</h3>
+      <p class="value">{{ todayAppointments }}</p>
+    </div>
+    <div class="stat-card">
+      <h3>Consultations ce mois</h3>
+      <p class="value">{{ consultationsThisMonth }}</p>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Répartition par spécialité</h3>
+      <canvas baseChart
+              [data]="specialtyChartData"
+              [type]="'pie'">
+      </canvas>
+    </div>
+
+    <div class="chart-card">
+      <h3>Répartition par groupe sanguin</h3>
+      <canvas baseChart
+              [data]="bloodChartData"
+              [type]="'doughnut'">
+      </canvas>
+    </div>
+
+    <div class="chart-card wide">
+      <h3>Évolution mensuelle (Consultations)</h3>
+      <canvas baseChart
+              [data]="monthlyChartData"
+              [type]="'line'">
+      </canvas>
+    </div>
+  </div>
+</div>
+

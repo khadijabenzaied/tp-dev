@@ -1,0 +1,190 @@
+/* --- CONTAINER --- */
+.dashboard-container {
+  padding: 40px;
+  max-width: 1400px;
+  min-width: 1200px; /* 👉 SEULEMENT ICI, PAS SUR LES ENFANTS */
+  margin: 0 auto;
+  animation: fadeIn 0.6s ease;
+
+}
+
+/* --- TITRE --- */
+.title {
+  font-size: 45px;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #1e1e2f;
+  letter-spacing: 1px;
+}
+
+/* --- STAT CARDS (top section) --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)); /* 👉 CHANGÉ ICI */
+  gap: 30px;
+  margin-bottom: 50px;
+  width: 100%;
+}
+
+.stat-card {
+  padding: 35px 25px;
+  border-radius: 18px;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff80, #f1f3ff);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  /* PAS DE min-width ICI */
+  width: 100%; /* 👉 TOUJOURS 100% DE LA COLONNE */
+  box-sizing: border-box;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 28px rgba(0,0,0,0.12);
+}
+
+.stat-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  color: #444;
+}
+
+.stat-card .value {
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.2;
+  margin-top: 10px;
+  background: linear-gradient(45deg, #4c5df0, #3f51b5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* --- CHARTS SECTION --- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 👉 CHANGÉ ICI */
+  gap: 30px;
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.chart-card {
+  padding: 30px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  /* PAS DE min-width ICI */
+  width: 100%; /* 👉 TOUJOURS 100% DE LA COLONNE */
+  box-sizing: border-box;
+}
+
+.chart-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+.chart-card h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.wide {
+  grid-column: span 2;
+  /* PAS DE min-width ICI */
+}
+
+/* Styles pour les canvas des graphiques */
+.chart-card canvas {
+  width: 100% !important;
+  height: auto !important;
+  max-height: 300px;
+}
+
+.wide canvas {
+  max-height: 250px;
+}
+
+/* --- ANIMATION --- */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1200px) {
+  .dashboard-container {
+    min-width: 100%; /* 👉 SUR TABLETTE, ON ENLÈVE LA LARGEUR MINIMALE */
+    padding: 30px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 👉 2 COLONNES SUR TABLETTE */
+  }
+  
+  .charts-grid {
+    grid-template-columns: 1fr; /* 👉 1 COLONNE SUR TABLETTE */
+  }
+  
+  .wide {
+    grid-column: span 1; /* 👉 PLUS LARGE SUR TABLETTE */
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 20px;
+  }
+  
+  .wide {
+    grid-column: span 1;
+  }
+  
+  .title {
+    font-size: 35px;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr; /* 👉 1 COLONNE SUR MOBILE */
+    gap: 20px;
+  }
+  
+  .stat-card {
+    padding: 25px 15px;
+  }
+  
+  .stat-card .value {
+    font-size: 40px;
+  }
+  
+  .chart-card {
+    padding: 20px;
+  }
+  
+  .chart-card h3 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 28px;
+  }
+  
+  .stat-card h3 {
+    font-size: 18px;
+  }
+  
+  .stat-card .value {
+    font-size: 35px;
+  }
+  
+  .chart-card h3 {
+    font-size: 18px;
+  }
+}

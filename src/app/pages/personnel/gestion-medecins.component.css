@@ -1,0 +1,119 @@
+.container { max-width:1100px; margin:28px auto; padding:18px; font-family:Arial, sans-serif; }
+h2{ color:#0d47a1; text-align:center; margin-bottom:18px; }
+.toolbar input { width:100%; padding:10px; margin-bottom:12px; border:1px solid #cfe8ff; border-radius:8px; }
+.form-card { background:#f5fbff; padding:12px; border-radius:10px; margin-bottom:16px; box-shadow:0 6px 18px rgba(3, 50, 97, .06); }
+.form-card .row { display:flex; gap:10px; margin-bottom:8px; }
+.form-card input { flex:1; padding:10px; border-radius:8px; border:1px solid #e1f0ff; }
+button{ background:#1976d2; color:white; border:none; padding:8px 14px; border-radius:8px; cursor:pointer; transition: background-color 0.3s ease, transform 0.2s ease; }
+button:hover { background:#1565c0; transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+button.delete{ background:#d32f2f; margin-left:6px; }
+button.delete:hover { background:#b71c1c; }
+button.edit{ background:#0288d1; margin-right:6px; }
+button.edit:hover { background:#0277bd; }
+.list { width:100%; border-collapse:collapse; margin-top:10px; }
+th, td { padding:10px 12px; border-bottom:1px solid #e6f3ff; text-align:left; }
+td button { margin-right: 8px; }
+td button:last-child { margin-right: 0; }
+th { background:#1976d2; color:white; border-radius:6px; }
+.modal { 
+  position:fixed; 
+  inset:0; 
+  display:flex; 
+  align-items:center; 
+  justify-content:center; 
+  background:rgba(0,0,0,0.5); 
+  backdrop-filter: blur(5px);
+  animation: fadeIn 0.3s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.modal-card { 
+  width:500px; 
+  max-width:90vw;
+  background:white; 
+  padding:24px; 
+  border-radius:12px; 
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: slideIn 0.3s ease-out;
+}
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.modal-card h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #0d47a1;
+  text-align: center;
+  font-size: 1.5em;
+}
+.form-card input { 
+  flex:1; 
+  padding:12px; 
+  border:2px solid #e0e0e0; 
+  border-radius:8px; 
+  font-size:14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-card input:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+.form-row { 
+  display: flex; 
+  gap: 12px; 
+  margin-bottom: 16px; 
+}
+.form-row input { 
+  flex: 1; 
+  padding: 12px; 
+  border: 2px solid #e0e0e0; 
+  border-radius: 8px; 
+  font-size: 14px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.form-row input:focus {
+  outline: none;
+  border-color: #1976d2;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+input[type="email"], input[type="password"] {
+  margin-bottom: 0;
+}
+.modal-actions { 
+  display:flex; 
+  gap:12px; 
+  justify-content:flex-end; 
+  margin-top:24px; 
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+button{ 
+  background:#1976d2; 
+  color:white; 
+  border:none; 
+  padding:10px 16px; 
+  border-radius:8px; 
+  cursor:pointer; 
+  transition: all 0.3s ease; 
+  font-weight: 500;
+}
+button:hover { 
+  background:#1565c0; 
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}
+button:active { 
+  transform: translateY(0); 
+}
+button.cancel{ 
+  background:#9e9e9e; 
+}
+button.cancel:hover { 
+  background:#757575; 
+  box-shadow: 0 4px 12px rgba(117, 117, 117, 0.3);
+}

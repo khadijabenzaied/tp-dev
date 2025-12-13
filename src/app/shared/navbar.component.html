@@ -1,0 +1,16 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <div class="logo">MedicalSys</div>
+  </div>
+
+  <button class="hamburger" (click)="toggleMenu()">
+    ☰
+  </button>
+
+  <ul class="nav-links" [class.open]="menuOpen">
+    <li><a routerLink="/EspacePersonnel" routerLinkActive="active">Espace Personnel</a></li>
+    <li><a routerLink="/EspaceMédecin" routerLinkActive="active">Espace Médecin</a></li>
+    <li><a routerLink="/Espace Patients" routerLinkActive="active">Espace Patients </a></li>
+    
+  </ul>
+</nav>
