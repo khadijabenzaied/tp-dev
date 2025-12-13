@@ -1,0 +1,116 @@
+
+/* Corps de la page */
+body {
+  font-family: 'Arial', sans-serif;
+  background: #ffe6f0; /* fond rose clair */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  color: #333;
+}
+
+/* Titre */
+h1 {
+  color: #d63384; /* rose foncé */
+  margin-bottom: 20px;
+}
+
+/* Zone d'ajout de tâche */
+.todo-input-grid {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#input {
+  padding: 10px;
+  border: 2px solid #ffb6c1; /* rose clair */
+  border-radius: 10px;
+  width: 250px;
+  font-size: 16px;
+  outline: none;
+}
+
+#input:focus {
+  border-color: #d63384; /* rose foncé */
+}
+
+/* Boutons */
+button {
+  padding: 10px 15px;
+  background-color: #ff69b4; /* rose vif */
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #d63384; /* rose foncé */
+}
+
+/* Compteur de tâches */
+.task-counter {
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+/* Input recherche */
+#recherche {
+  padding: 8px;
+  border: 2px solid #ffb6c1;
+  border-radius: 10px;
+  width: 250px;
+  margin-bottom: 20px;
+  outline: none;
+}
+
+#recherche:focus {
+  border-color: #d63384;
+}
+
+/* Liste des tâches */
+#liste {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 320px;
+}
+
+/* Chaque tâche */
+#liste div {
+  background-color: #fff0f5; /* lilas clair */
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Boutons Terminer et Supprimer */
+#liste button {
+  margin-left: 5px;
+  font-size: 14px;
+}
+
+/* Tâche terminée */
+.completed {
+  text-decoration: line-through;
+  color: #aaa;
+  background-color: #ffe6f0;
+}
+
+/* Bouton Tout Supprimer */
+#supprimer-toutes {
+  margin-top: 20px;
+  background-color: #ff85c0;
+}
+
+#supprimer-toutes:hover {
+  background-color: #d63384;
+}

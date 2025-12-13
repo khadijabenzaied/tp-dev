@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestionnaire de Tâches</title>
+    <link rel="stylesheet" href="todolist.css" />
+  </head>
+  <body>
+    <h1>Gestionnaire de Tâches</h1>
+
+    <!-- Zone d'ajout de tâche -->
+    <div class="todo-input-grid">
+      <input
+        type="text"
+        id="input"
+        placeholder="Ajouter une tâche"
+      />
+      <button id="btn">Ajouter</button>
+    </div>
+
+    <!-- Compteur de tâches -->
+    <div class="task-counter">
+      Le nombre de tâches terminées : 
+      <span id="taches-terminees">0</span> /
+      <span id="total-taches">0</span>
+    </div>
+
+    <!-- Recherche de tâche -->
+    <input
+      type="text"
+      id="recherche"
+      placeholder="Chercher une tâche"
+    />
+
+    <!-- Liste des tâches -->
+    <div id="liste"></div>
+
+    <!-- Bouton supprimer toutes les tâches -->
+    <button id="supprimer-toutes">Tout Supprimer</button>
+
+    <script src="./todolist.js"></script>
+  </body>
+</html>
